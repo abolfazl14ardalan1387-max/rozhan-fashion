@@ -1,0 +1,1773 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>رُژان | ROZHAN — خانه مد و پوشاک لوکس</title>
+
+    <!-- Google Fonts: Vazirmatn (Persian) & Playfair Display (Editorial Accents) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Tailwind Custom Theme Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Vazirmatn', 'sans-serif'],
+                        serif: ['"Playfair Display"', 'Georgia', 'serif'],
+                    },
+                    colors: {
+                        surface: {
+                            white: '#FFFFFF',
+                            alabaster: '#F8F8FA',
+                            cool: '#F4F4F6',
+                            warm: '#F2F0F1',
+                        },
+                        crimson: {
+                            DEFAULT: '#9E1B32',
+                            deep: '#7A1024',
+                            wine: '#4E0715',
+                            vibrant: '#C81D4E',
+                            rose: '#FFE4EA',
+                            blush: '#FFF1F4',
+                        },
+                        charcoal: {
+                            DEFAULT: '#1C1C21',
+                            soft: '#27272E',
+                            slate: '#52525B',
+                            muted: '#8E8E98',
+                            border: '#E4E4E7',
+                        }
+                    },
+                    boxShadow: {
+                        'editorial': '0 24px 60px -15px rgba(28, 28, 33, 0.12)',
+                        'crimson-glow': '0 16px 40px -10px rgba(158, 27, 50, 0.35)',
+                        'card-hover': '0 20px 45px -12px rgba(122, 16, 36, 0.16)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Base Styles & Typography Polish */
+        body {
+            font-family: 'Vazirmatn', sans-serif;
+            background-color: #FFFFFF;
+            color: #1C1C21;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Custom Crimson-Tinted Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #F4F4F6;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #D4D4D8;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #9E1B32;
+        }
+
+        /* Lush Crimson-to-Wine Gradients */
+        .bg-crimson-lush {
+            background: linear-gradient(135deg, #7A1024 0%, #9E1B32 50%, #C81D4E 100%);
+        }
+        .bg-wine-mesh {
+            background:
+                radial-gradient(at 85% 15%, rgba(200, 29, 78, 0.42) 0px, transparent 55%),
+                radial-gradient(at 15% 85%, rgba(122, 16, 36, 0.65) 0px, transparent 55%),
+                linear-gradient(135deg, #2A060E 0%, #5B0B1B 55%, #1C1C21 100%);
+        }
+        .hero-ambient-mesh {
+            background:
+                radial-gradient(circle at 88% 18%, rgba(200, 29, 78, 0.14) 0%, transparent 42%),
+                radial-gradient(circle at 12% 82%, rgba(122, 16, 36, 0.12) 0%, transparent 45%),
+                radial-gradient(circle at 50% 50%, rgba(244, 244, 246, 0.9) 0%, #FFFFFF 100%);
+        }
+        .text-crimson-gradient {
+            background: linear-gradient(135deg, #7A1024 0%, #C81D4E 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Primary Button Shimmer Animation */
+        .btn-shimmer {
+            position: relative;
+            overflow: hidden;
+        }
+        .btn-shimmer::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -120%;
+            width: 80%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.32), transparent);
+            transform: skewX(-22deg);
+            transition: left 0.75s ease;
+        }
+        .btn-shimmer:hover::after {
+            left: 140%;
+        }
+
+        /* Infinite Editorial Marquee Animation (RTL-friendly) */
+        @keyframes marqueeScroll {
+            0% { transform: translateX(0%); }
+            100% { transform: translateX(50%); }
+        }
+        .animate-marquee {
+            display: flex;
+            width: max-content;
+            animation: marqueeScroll 30s linear infinite;
+        }
+        .animate-marquee:hover {
+            animation-play-state: paused;
+        }
+
+        /* Pulsing Lookbook Hotspot Animation */
+        @keyframes pulseRing {
+            0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(200, 29, 78, 0.75); }
+            70% { transform: scale(1); box-shadow: 0 0 0 16px rgba(200, 29, 78, 0); }
+            100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(200, 29, 78, 0); }
+        }
+        .hotspot-pulse {
+            animation: pulseRing 2.1s cubic-bezier(0.24, 0, 0.38, 1) infinite;
+        }
+
+        /* Ambient Floating Glow */
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-8px); }
+        }
+        .animate-float {
+            animation: floatSlow 4.5s ease-in-out infinite;
+        }
+
+        /* Scroll Reveal Transitions */
+        .reveal {
+            opacity: 0;
+            transform: translateY(26px);
+            transition: opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1), transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Elegant Image Hover Zoom */
+        .img-zoom {
+            transition: transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .group:hover .img-zoom {
+            transform: scale(1.07);
+        }
+
+        /* Checkmark Pop Animation */
+        @keyframes checkPop {
+            0% { transform: scale(0.5); opacity: 0; }
+            60% { transform: scale(1.12); opacity: 1; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        .animate-check-pop {
+            animation: checkPop 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+    </style>
+</head>
+<body class="bg-surface-white text-charcoal selection:bg-crimson selection:text-white">
+
+    <!-- ==================== 1. TOP ANNOUNCEMENT STRIP ==================== -->
+    <div class="bg-crimson-lush text-white text-xs sm:text-sm py-2.5 px-4 text-center relative z-50 shadow-sm">
+        <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-center gap-x-3 gap-y-1">
+            <span class="font-medium tracking-wide">ارسال اکسپرس رایگان برای سفارش‌های بالای ۳ میلیون تومان</span>
+            <span class="opacity-40 hidden sm:inline">|</span>
+            <button onclick="copyPromoCode()" class="inline-flex items-center gap-1.5 bg-white/15 hover:bg-white/25 border border-white/20 px-3 py-0.5 rounded-full transition-all cursor-pointer" title="کلیک برای کپی کد تخفیف">
+                <span>۱۵٪ تخفیف ویژه اولین خرید:</span>
+                <span class="font-serif font-bold tracking-wider text-white">ROZHAN15</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- ==================== 2. STICKY GLASSMORPHIC HEADER ==================== -->
+    <header class="sticky top-0 z-40 bg-white/80 backdrop-blur-xl border-b border-charcoal-border/80 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-18 sm:h-20">
+
+                <!-- Mobile Menu & Brand Logo -->
+                <div class="flex items-center gap-3 sm:gap-4">
+                    <button onclick="toggleMobileMenu(true)" class="lg:hidden p-2 -mr-2 text-charcoal hover:text-crimson rounded-xl transition-colors" aria-label="منو">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
+                        </svg>
+                    </button>
+
+                    <a href="#" class="flex items-center gap-2.5 group">
+                        <span class="w-9 h-9 rounded-2xl bg-crimson-lush text-white flex items-center justify-center font-serif font-bold text-lg shadow-crimson-glow group-hover:scale-105 transition-transform">R</span>
+                        <div class="flex items-baseline gap-2">
+                            <span class="text-xl sm:text-2xl font-black tracking-tight text-charcoal">رُژان</span>
+                            <span class="hidden sm:inline-block text-xs font-serif font-semibold tracking-[0.24em] text-crimson border-r border-charcoal-border pr-2">ROZHAN</span>
+                        </div>
+                    </a>
+                </div>
+
+                <!-- Desktop Navigation Links -->
+                <nav class="hidden lg:flex items-center gap-8 text-sm font-semibold text-charcoal-slate">
+                    <a href="#collections" class="hover:text-crimson transition-colors py-2">کلکسیون‌ها</a>
+                    <a href="#shop" onclick="filterProducts('all')" class="hover:text-crimson transition-colors py-2">محصولات</a>
+                    <a href="#lookbook" class="hover:text-crimson transition-colors py-2 flex items-center gap-1.5">
+                        <span>استایل کامل</span>
+                        <span class="w-2 h-2 rounded-full bg-crimson-vibrant animate-pulse"></span>
+                    </a>
+                    <a href="#values" class="hover:text-crimson transition-colors py-2">درباره ما</a>
+                </nav>
+
+                <!-- Action Buttons (Search, Wishlist, Cart) -->
+                <div class="flex items-center gap-1.5 sm:gap-2.5">
+                    <!-- Search -->
+                    <button onclick="toggleSearchModal(true)" class="p-2.5 text-charcoal hover:text-crimson hover:bg-crimson-blush rounded-xl transition-all" aria-label="جستجو">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z" />
+                        </svg>
+                    </button>
+
+                    <!-- Wishlist -->
+                    <button onclick="toggleWishlistDrawer(true)" class="relative p-2.5 text-charcoal hover:text-crimson hover:bg-crimson-blush rounded-xl transition-all" aria-label="علاقه‌مندی‌ها">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12Z" />
+                        </svg>
+                        <span id="wishlist-badge" class="hidden absolute top-1 left-1 min-w-[18px] h-[18px] px-1 rounded-full bg-crimson-lush text-white text-[10px] font-bold flex items-center justify-center shadow-sm">۰</span>
+                    </button>
+
+                    <!-- Cart -->
+                    <button onclick="toggleCartDrawer(true)" class="relative flex items-center gap-2 bg-charcoal hover:bg-crimson-lush text-white px-3.5 py-2.5 rounded-xl transition-all shadow-sm hover:shadow-crimson-glow group" aria-label="سبد خرید">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 10.5V6a3.75 3.75 0 1 0-7.5 0v4.5m11.356-1.993 1.263 12c.07.665-.45 1.243-1.119 1.243H4.25a1.125 1.125 0 0 1-1.12-1.243l1.264-12A1.125 1.125 0 0 1 5.513 7.5h12.974c.576 0 1.059.435 1.119 1.007Z" />
+                        </svg>
+                        <span class="hidden sm:inline text-xs font-bold">سبد خرید</span>
+                        <span id="cart-badge" class="min-w-[20px] h-[20px] px-1 rounded-full bg-white text-crimson text-[11px] font-black flex items-center justify-center">۰</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== 3. DRAMATIC ASYMMETRIC EDITORIAL HERO ==================== -->
+    <section class="relative overflow-hidden hero-ambient-mesh border-b border-charcoal-border">
+        <!-- Decorative Ambient Glow Orbs -->
+        <div class="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-crimson-vibrant/15 blur-3xl pointer-events-none"></div>
+        <div class="absolute -bottom-24 -left-24 w-96 h-96 rounded-full bg-crimson-deep/10 blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-20 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+
+                <!-- Right Column: Editorial Typography & CTAs -->
+                <div class="lg:col-span-6 space-y-7 text-right">
+                    <div class="inline-flex items-center gap-2.5 bg-white/90 backdrop-blur-md border border-crimson/20 px-4 py-1.5 rounded-full shadow-sm">
+                        <span class="w-2.5 h-2.5 rounded-full bg-crimson-lush animate-pulse"></span>
+                        <span class="text-xs font-bold text-crimson-deep">کالکشن اختصاصی پاییز و زمستان</span>
+                        <span class="text-[11px] font-serif font-semibold text-charcoal-muted tracking-widest uppercase">AW EDITION</span>
+                    </div>
+
+                    <h1 class="text-4xl sm:text-5xl lg:text-[3.6rem] font-black leading-[1.18] tracking-tight text-charcoal">
+                        وقار سادگی در
+                        <span class="block text-crimson-gradient mt-1.5">درخشش رنگ زرشکی</span>
+                    </h1>
+
+                    <p class="text-base sm:text-lg text-charcoal-slate leading-relaxed max-w-xl font-normal">
+                        تلفیقی از خیاطی مدرن و پارچه‌های الیاف طبیعی که برای استایل‌های خاص و ماندگار طراحی شده است
+                    </p>
+
+                    <!-- Dual CTA Buttons -->
+                    <div class="flex flex-wrap items-center gap-4 pt-2">
+                        <a href="#shop" class="btn-shimmer inline-flex items-center justify-center gap-2.5 bg-crimson-lush text-white font-bold text-sm sm:text-base px-8 py-4 rounded-2xl shadow-crimson-glow transition-all hover:-translate-y-0.5">
+                            <span>کشف کلکسیون جدید</span>
+                            <svg class="w-4 h-4 rotate-180" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" />
+                            </svg>
+                        </a>
+                        <a href="#lookbook" class="inline-flex items-center justify-center gap-2 bg-white hover:bg-charcoal hover:text-white text-charcoal border border-charcoal-border font-bold text-sm sm:text-base px-7 py-4 rounded-2xl shadow-sm transition-all">
+                            <span>خرید استایل کامل</span>
+                        </a>
+                    </div>
+
+                    <!-- Highlights Row -->
+                    <div class="grid grid-cols-3 gap-4 pt-6 border-t border-charcoal-border/80 max-w-md">
+                        <div>
+                            <p class="text-xl sm:text-2xl font-black text-charcoal">۱۰۰٪</p>
+                            <p class="text-xs text-charcoal-slate mt-0.5">الیاف طبیعی منتخب</p>
+                        </div>
+                        <div>
+                            <p class="text-xl sm:text-2xl font-black text-crimson">۴۸ ساعت</p>
+                            <p class="text-xs text-charcoal-slate mt-0.5">ارسال اکسپرس سراسری</p>
+                        </div>
+                        <div>
+                            <p class="text-xl sm:text-2xl font-black text-charcoal">+۲,۴۰۰</p>
+                            <p class="text-xs text-charcoal-slate mt-0.5">مشتری وفادار رُژان</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Left Column: Artistic Editorial Frame + Floating Glassmorphism Cards -->
+                <div class="lg:col-span-6 relative">
+                    <div class="relative rounded-[2rem] overflow-hidden bg-surface-cool border-2 border-white shadow-editorial aspect-[4/5] sm:aspect-[5/6] max-w-lg mx-auto lg:mr-auto lg:ml-0 group">
+                        <img
+                            src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=1000&q=85"
+                            alt="استایل مینیمال پاییزی رُژان"
+                            class="w-full h-full object-cover object-center img-zoom"
+                            onerror="handleImageFallback(this, 'ROZHAN EDITORIAL')"
+                        >
+                        <div class="absolute inset-0 bg-gradient-to-t from-crimson-wine/65 via-transparent to-transparent pointer-events-none"></div>
+
+                        <!-- Floating Glassmorphism Rating Badge -->
+                        <div class="animate-float absolute top-5 right-5 bg-white/85 backdrop-blur-xl px-4 py-2.5 rounded-2xl border border-white/80 shadow-lg flex items-center gap-2.5">
+                            <span class="w-8 h-8 rounded-xl bg-crimson-lush text-white flex items-center justify-center text-sm font-bold">★</span>
+                            <div>
+                                <div class="text-xs font-black text-charcoal">۴.۹ از ۵</div>
+                                <div class="text-[10px] text-charcoal-slate font-medium">رضایت خریداران</div>
+                            </div>
+                        </div>
+
+                        <!-- Floating Glassmorphism Trending Product Card -->
+                        <button onclick="openQuickView(1)" class="absolute bottom-5 right-5 left-5 sm:left-auto sm:w-80 bg-white/90 hover:bg-white backdrop-blur-xl border border-white/80 p-3.5 rounded-2xl shadow-editorial flex items-center gap-3.5 text-right transition-all hover:-translate-y-1 cursor-pointer group/card">
+                            <div class="w-16 h-20 rounded-xl overflow-hidden bg-surface-cool shrink-0 border border-charcoal-border">
+                                <img
+                                    src="https://images.unsplash.com/photo-1548624313-0396c75e4b1a?auto=format&fit=crop&w=300&q=80"
+                                    alt="پالتو فوتر زرشکی کلاسیک"
+                                    class="w-full h-full object-cover"
+                                    onerror="handleImageFallback(this, 'پالتو')"
+                                >
+                            </div>
+                            <div class="flex-1 min-w-0">
+                                <span class="inline-block text-[10px] font-bold text-white bg-crimson-lush px-2 py-0.5 rounded-full">ترند این هفته</span>
+                                <h3 class="text-sm font-extrabold text-charcoal truncate mt-1">پالتو فوتر زرشکی کلاسیک</h3>
+                                <div class="flex items-center justify-between mt-1.5">
+                                    <span class="text-xs font-black text-crimson">۴,۸۵۰,۰۰۰ تومان</span>
+                                    <span class="text-[11px] font-bold text-charcoal group-hover/card:text-crimson transition-colors">مشاهده ←</span>
+                                </div>
+                            </div>
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 4. RICH CRIMSON-GRADIENT INFINITE MARQUEE ==================== -->
+    <div class="bg-crimson-lush text-white py-3.5 overflow-hidden select-none shadow-inner" dir="ltr">
+        <div class="animate-marquee flex items-center gap-10 text-xs sm:text-sm font-bold tracking-wide">
+            <div class="flex items-center gap-10 shrink-0" dir="rtl">
+                <span>دوخت اختصاصی آتلیه‌ای</span>
+                <svg class="w-2.5 h-2.5 text-crimson-rose/90 shrink-0" viewBox="0 0 10 10" fill="currentColor" aria-hidden="true"><polygon points="5,1 9.5,9 0.5,9"/></svg>
+                <span>پارچه‌های الیاف طبیعی</span>
+                <svg class="w-2.5 h-2.5 text-crimson-rose/90 shrink-0" viewBox="0 0 10 10" fill="currentColor" aria-hidden="true"><polygon points="5,1 9.5,9 0.5,9"/></svg>
+                <span>طراحی مینیمال و لوکس</span>
+                <svg class="w-2.5 h-2.5 text-crimson-rose/90 shrink-0" viewBox="0 0 10 10" fill="currentColor" aria-hidden="true"><polygon points="5,1 9.5,9 0.5,9"/></svg>
+                <span>ارسال اکسپرس سراسری</span>
+                <svg class="w-2.5 h-2.5 text-crimson-rose/90 shrink-0" viewBox="0 0 10 10" fill="currentColor" aria-hidden="true"><polygon points="5,1 9.5,9 0.5,9"/></svg>
+                <span>تعویض سایز رایگان</span>
+                <svg class="w-2.5 h-2.5 text-crimson-rose/90 shrink-0" viewBox="0 0 10 10" fill="currentColor" aria-hidden="true"><polygon points="5,1 9.5,9 0.5,9"/></svg>
+                <span>بسته‌بندی هدیه اختصاصی</span>
+                <svg class="w-2.5 h-2.5 text-crimson-rose/90 shrink-0" viewBox="0 0 10 10" fill="currentColor" aria-hidden="true"><polygon points="5,1 9.5,9 0.5,9"/></svg>
+            </div>
+            <div class="flex items-center gap-10 shrink-0" dir="rtl">
+                <span>دوخت اختصاصی آتلیه‌ای</span>
+                <svg class="w-2.5 h-2.5 text-crimson-rose/90 shrink-0" viewBox="0 0 10 10" fill="currentColor" aria-hidden="true"><polygon points="5,1 9.5,9 0.5,9"/></svg>
+                <span>پارچه‌های الیاف طبیعی</span>
+                <svg class="w-2.5 h-2.5 text-crimson-rose/90 shrink-0" viewBox="0 0 10 10" fill="currentColor" aria-hidden="true"><polygon points="5,1 9.5,9 0.5,9"/></svg>
+                <span>طراحی مینیمال و لوکس</span>
+                <svg class="w-2.5 h-2.5 text-crimson-rose/90 shrink-0" viewBox="0 0 10 10" fill="currentColor" aria-hidden="true"><polygon points="5,1 9.5,9 0.5,9"/></svg>
+                <span>ارسال اکسپرس سراسری</span>
+                <svg class="w-2.5 h-2.5 text-crimson-rose/90 shrink-0" viewBox="0 0 10 10" fill="currentColor" aria-hidden="true"><polygon points="5,1 9.5,9 0.5,9"/></svg>
+                <span>تعویض سایز رایگان</span>
+                <svg class="w-2.5 h-2.5 text-crimson-rose/90 shrink-0" viewBox="0 0 10 10" fill="currentColor" aria-hidden="true"><polygon points="5,1 9.5,9 0.5,9"/></svg>
+                <span>بسته‌بندی هدیه اختصاصی</span>
+                <svg class="w-2.5 h-2.5 text-crimson-rose/90 shrink-0" viewBox="0 0 10 10" fill="currentColor" aria-hidden="true"><polygon points="5,1 9.5,9 0.5,9"/></svg>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== 5. CREATIVE BENTO-GRID COLLECTIONS ==================== -->
+    <section id="collections" class="py-16 sm:py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10 reveal">
+                <div>
+                    <span class="text-xs font-serif tracking-[0.22em] text-crimson uppercase font-bold">CURATED COLLECTIONS</span>
+                    <h2 class="text-2xl sm:text-3xl font-black text-charcoal mt-1">کلکسیون‌های منتخب فصل</h2>
+                </div>
+                <p class="text-sm text-charcoal-slate max-w-md">
+                    روی هر دسته‌بندی کلیک کنید تا محصولات همان کلکسیون به صورت آنی فیلتر شوند
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-5 reveal">
+                <!-- Card 1: مانتو و پالتو -->
+                <button onclick="jumpToCategory('coats')" class="md:col-span-7 relative rounded-3xl overflow-hidden h-80 sm:h-96 bg-surface-cool group text-right cursor-pointer border border-charcoal-border shadow-sm hover:shadow-card-hover transition-all">
+                    <img
+                        src="https://images.unsplash.com/photo-1548624313-0396c75e4b1a?auto=format&fit=crop&w=900&q=80"
+                        alt="مانتو و پالتو"
+                        class="w-full h-full object-cover img-zoom"
+                        onerror="handleImageFallback(this, 'مانتو و پالتو')"
+                    >
+                    <div class="absolute inset-0 bg-gradient-to-t from-charcoal/85 via-charcoal/25 to-transparent group-hover:from-crimson-deep/90 group-hover:via-crimson/35 transition-all duration-500"></div>
+                    <div class="absolute top-5 right-5 bg-white/20 backdrop-blur-md text-white text-xs font-bold px-3 py-1 rounded-full border border-white/25">۱۸ مدل</div>
+                    <div class="absolute bottom-6 right-6 left-6 flex items-end justify-between text-white">
+                        <div>
+                            <span class="text-xs font-serif tracking-widest opacity-85">01 / OUTERWEAR</span>
+                            <h3 class="text-2xl font-black mt-1">مانتو و پالتو</h3>
+                            <p class="text-xs text-white/85 mt-1">برش‌های معماری و فوترهای پشمی اعلا</p>
+                        </div>
+                        <span class="w-11 h-11 rounded-2xl bg-white/20 backdrop-blur-md flex items-center justify-center group-hover:bg-white group-hover:text-crimson transition-all">
+                            <svg class="w-4 h-4 rotate-180" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" /></svg>
+                        </span>
+                    </div>
+                </button>
+
+                <!-- Card 2: استایل کژوال -->
+                <button onclick="jumpToCategory('casual')" class="md:col-span-5 relative rounded-3xl overflow-hidden h-80 sm:h-96 bg-surface-cool group text-right cursor-pointer border border-charcoal-border shadow-sm hover:shadow-card-hover transition-all">
+                    <img
+                        src="https://images.unsplash.com/photo-1576566588028-4147f3842f27?auto=format&fit=crop&w=800&q=80"
+                        alt="استایل کژوال"
+                        class="w-full h-full object-cover img-zoom"
+                        onerror="handleImageFallback(this, 'استایل کژوال')"
+                    >
+                    <div class="absolute inset-0 bg-gradient-to-t from-charcoal/85 via-charcoal/25 to-transparent group-hover:from-crimson-deep/90 group-hover:via-crimson/35 transition-all duration-500"></div>
+                    <div class="absolute top-5 right-5 bg-white/20 backdrop-blur-md text-white text-xs font-bold px-3 py-1 rounded-full border border-white/25">۲۴ مدل</div>
+                    <div class="absolute bottom-6 right-6 left-6 flex items-end justify-between text-white">
+                        <div>
+                            <span class="text-xs font-serif tracking-widest opacity-85">02 / CASUAL LUXE</span>
+                            <h3 class="text-2xl font-black mt-1">استایل کژوال</h3>
+                            <p class="text-xs text-white/85 mt-1">بافت‌های کشمیر و شلوارهای راحت روزمره</p>
+                        </div>
+                        <span class="w-11 h-11 rounded-2xl bg-white/20 backdrop-blur-md flex items-center justify-center group-hover:bg-white group-hover:text-crimson transition-all">
+                            <svg class="w-4 h-4 rotate-180" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" /></svg>
+                        </span>
+                    </div>
+                </button>
+
+                <!-- Card 3: لباس مجلسی -->
+                <button onclick="jumpToCategory('formal')" class="md:col-span-5 relative rounded-3xl overflow-hidden h-72 sm:h-80 bg-surface-cool group text-right cursor-pointer border border-charcoal-border shadow-sm hover:shadow-card-hover transition-all">
+                    <img
+                        src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=800&q=80"
+                        alt="لباس مجلسی"
+                        class="w-full h-full object-cover img-zoom"
+                        onerror="handleImageFallback(this, 'لباس مجلسی')"
+                    >
+                    <div class="absolute inset-0 bg-gradient-to-t from-charcoal/85 via-charcoal/25 to-transparent group-hover:from-crimson-deep/90 group-hover:via-crimson/35 transition-all duration-500"></div>
+                    <div class="absolute top-5 right-5 bg-white/20 backdrop-blur-md text-white text-xs font-bold px-3 py-1 rounded-full border border-white/25">۱۴ مدل</div>
+                    <div class="absolute bottom-6 right-6 left-6 flex items-end justify-between text-white">
+                        <div>
+                            <span class="text-xs font-serif tracking-widest opacity-85">03 / EVENING</span>
+                            <h3 class="text-2xl font-black mt-1">لباس مجلسی</h3>
+                            <p class="text-xs text-white/85 mt-1">ابریشم و طراحی‌های خیره‌کننده برای مهمانی</p>
+                        </div>
+                        <span class="w-11 h-11 rounded-2xl bg-white/20 backdrop-blur-md flex items-center justify-center group-hover:bg-white group-hover:text-crimson transition-all">
+                            <svg class="w-4 h-4 rotate-180" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" /></svg>
+                        </span>
+                    </div>
+                </button>
+
+                <!-- Card 4: اکسسوری لوکس -->
+                <button onclick="jumpToCategory('accessories')" class="md:col-span-7 relative rounded-3xl overflow-hidden h-72 sm:h-80 bg-surface-cool group text-right cursor-pointer border border-charcoal-border shadow-sm hover:shadow-card-hover transition-all">
+                    <img
+                        src="https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=900&q=80"
+                        alt="اکسسوری لوکس"
+                        class="w-full h-full object-cover img-zoom"
+                        onerror="handleImageFallback(this, 'اکسسوری لوکس')"
+                    >
+                    <div class="absolute inset-0 bg-gradient-to-t from-charcoal/85 via-charcoal/25 to-transparent group-hover:from-crimson-deep/90 group-hover:via-crimson/35 transition-all duration-500"></div>
+                    <div class="absolute top-5 right-5 bg-white/20 backdrop-blur-md text-white text-xs font-bold px-3 py-1 rounded-full border border-white/25">۱۶ مدل</div>
+                    <div class="absolute bottom-6 right-6 left-6 flex items-end justify-between text-white">
+                        <div>
+                            <span class="text-xs font-serif tracking-widest opacity-85">04 / ACCESSORIES</span>
+                            <h3 class="text-2xl font-black mt-1">اکسسوری لوکس</h3>
+                            <p class="text-xs text-white/85 mt-1">کیف‌های چرم دست‌دوز و جزئیات امضادار زرشکی</p>
+                        </div>
+                        <span class="w-11 h-11 rounded-2xl bg-white/20 backdrop-blur-md flex items-center justify-center group-hover:bg-white group-hover:text-crimson transition-all">
+                            <svg class="w-4 h-4 rotate-180" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" /></svg>
+                        </span>
+                    </div>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 6. DARK CHARCOAL & CRIMSON: SHOP THE LOOK ==================== -->
+    <section id="lookbook" class="py-16 sm:py-24 bg-charcoal text-white relative overflow-hidden">
+        <!-- Ambient Crimson Glow -->
+        <div class="absolute top-0 left-1/4 w-96 h-96 rounded-full bg-crimson/20 blur-3xl pointer-events-none"></div>
+        <div class="absolute bottom-0 right-1/4 w-80 h-80 rounded-full bg-crimson-vibrant/15 blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10 reveal">
+                <div>
+                    <span class="text-xs font-serif tracking-[0.22em] text-crimson-vibrant uppercase font-bold">INTERACTIVE LOOKBOOK</span>
+                    <h2 class="text-2xl sm:text-3xl font-black text-white mt-1">خرید استایل کامل (Shop the Look)</h2>
+                </div>
+                <p class="text-sm text-charcoal-muted max-w-md">
+                    روی نقاط زرشکی تصویر کلیک کنید تا جزئیات هر آیتم از این ست را ببینید و به سبد خرید اضافه کنید
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center reveal">
+                <!-- Interactive Lookbook Photo -->
+                <div class="lg:col-span-7 relative rounded-3xl overflow-hidden bg-charcoal-soft border border-white/10 shadow-2xl aspect-[4/5] sm:aspect-[16/11]">
+                    <img
+                        src="https://images.unsplash.com/photo-1485968579580-b6d095142e6e?auto=format&fit=crop&w=1200&q=85"
+                        alt="لوک‌بوک پاییزی رُژان"
+                        class="w-full h-full object-cover object-top"
+                        onerror="handleImageFallback(this, 'SHOP THE LOOK')"
+                    >
+                    <div class="absolute inset-0 bg-gradient-to-t from-charcoal/50 via-transparent to-transparent pointer-events-none"></div>
+
+                    <!-- Hotspot 1 -->
+                    <button onclick="selectLookbookItem(0)" id="hotspot-0" style="top: 32%; right: 44%;" class="hotspot-btn absolute w-10 h-10 rounded-full bg-crimson-lush text-white flex items-center justify-center shadow-lg hotspot-pulse border-2 border-white transition-transform hover:scale-110 cursor-pointer" aria-label="پالتو فوتر زرشکی کلاسیک">
+                        <span class="text-lg font-bold leading-none">+</span>
+                    </button>
+
+                    <!-- Hotspot 2 -->
+                    <button onclick="selectLookbookItem(1)" id="hotspot-1" style="top: 48%; right: 30%;" class="hotspot-btn absolute w-10 h-10 rounded-full bg-white text-crimson flex items-center justify-center shadow-lg border-2 border-crimson transition-transform hover:scale-110 cursor-pointer" aria-label="بافت یقه‌اسکی سفید عاجی">
+                        <span class="text-lg font-bold leading-none">+</span>
+                    </button>
+
+                    <!-- Hotspot 3 -->
+                    <button onclick="selectLookbookItem(2)" id="hotspot-2" style="top: 68%; right: 56%;" class="hotspot-btn absolute w-10 h-10 rounded-full bg-white text-crimson flex items-center justify-center shadow-lg border-2 border-crimson transition-transform hover:scale-110 cursor-pointer" aria-label="کیف چرم دست‌دوز زرشکی">
+                        <span class="text-lg font-bold leading-none">+</span>
+                    </button>
+
+                    <div class="absolute bottom-4 right-4 bg-charcoal/80 backdrop-blur-md px-4 py-1.5 rounded-full text-xs font-bold text-white border border-white/15">
+                        استایل شماره ۰۴ — کلکسیون زمستانه
+                    </div>
+                </div>
+
+                <!-- Dynamic Featured Product Card -->
+                <div class="lg:col-span-5">
+                    <div id="lookbook-card" class="bg-charcoal-soft/90 backdrop-blur-xl border border-white/10 rounded-3xl p-6 sm:p-8 shadow-2xl transition-all duration-300">
+                        <!-- Injected dynamically via JS -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 7. FULL INTERACTIVE PRODUCT CATALOG ==================== -->
+    <section id="shop" class="py-16 sm:py-24 bg-surface-alabaster border-b border-charcoal-border">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+            <!-- Header & Controls -->
+            <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10 reveal">
+                <div>
+                    <span class="text-xs font-serif tracking-[0.22em] text-crimson uppercase font-bold">THE ARCHIVE</span>
+                    <h2 class="text-2xl sm:text-3xl font-black text-charcoal mt-1">ویترین محصولات رُژان</h2>
+                </div>
+
+                <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+                    <!-- Category Filter Pills -->
+                    <div id="category-tabs" class="flex items-center gap-2 overflow-x-auto pb-1 sm:pb-0">
+                        <button onclick="filterProducts('all')" data-cat="all" class="cat-tab px-4 py-2 rounded-full text-xs sm:text-sm font-bold whitespace-nowrap transition-all bg-crimson-lush text-white shadow-crimson-glow">همه محصولات</button>
+                        <button onclick="filterProducts('coats')" data-cat="coats" class="cat-tab px-4 py-2 rounded-full text-xs sm:text-sm font-semibold whitespace-nowrap transition-all bg-white text-charcoal-slate hover:text-crimson border border-charcoal-border">مانتو و پالتو</button>
+                        <button onclick="filterProducts('casual')" data-cat="casual" class="cat-tab px-4 py-2 rounded-full text-xs sm:text-sm font-semibold whitespace-nowrap transition-all bg-white text-charcoal-slate hover:text-crimson border border-charcoal-border">استایل کژوال</button>
+                        <button onclick="filterProducts('formal')" data-cat="formal" class="cat-tab px-4 py-2 rounded-full text-xs sm:text-sm font-semibold whitespace-nowrap transition-all bg-white text-charcoal-slate hover:text-crimson border border-charcoal-border">لباس مجلسی</button>
+                        <button onclick="filterProducts('accessories')" data-cat="accessories" class="cat-tab px-4 py-2 rounded-full text-xs sm:text-sm font-semibold whitespace-nowrap transition-all bg-white text-charcoal-slate hover:text-crimson border border-charcoal-border">اکسسوری لوکس</button>
+                    </div>
+
+                    <!-- Sort Dropdown -->
+                    <select id="sort-select" onchange="renderProducts()" class="bg-white border border-charcoal-border text-charcoal text-xs sm:text-sm font-semibold rounded-xl px-4 py-2.5 focus:outline-none focus:border-crimson cursor-pointer">
+                        <option value="popular">مرتب‌سازی: محبوب‌ترین</option>
+                        <option value="newest">جدیدترین</option>
+                        <option value="price-asc">ارزان‌ترین</option>
+                        <option value="price-desc">گران‌ترین</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Product Grid -->
+            <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Products rendered via JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 8. RICH CRIMSON-WINE VIP CAMPAIGN BANNER ==================== -->
+    <section class="py-12 sm:py-16 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
+            <div class="relative rounded-[2.2rem] bg-wine-mesh text-white p-8 sm:p-12 lg:p-16 overflow-hidden shadow-editorial">
+                <!-- Animated Ambient Rings -->
+                <div class="absolute -top-20 -left-20 w-72 h-72 rounded-full bg-crimson-vibrant/30 blur-3xl pointer-events-none animate-pulse"></div>
+                <div class="absolute -bottom-24 right-10 w-80 h-80 rounded-full bg-crimson/25 blur-3xl pointer-events-none"></div>
+
+                <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                    <div class="lg:col-span-8 space-y-4 text-right">
+                        <span class="inline-flex items-center gap-2 bg-white/15 backdrop-blur-md border border-white/20 text-crimson-rose text-xs font-bold px-3.5 py-1.5 rounded-full">
+                            <span class="w-2 h-2 rounded-full bg-crimson-rose animate-ping"></span>
+                            <span>فروش ویژه اعضای VIP رُژان</span>
+                        </span>
+                        <h2 class="text-2xl sm:text-4xl font-black leading-tight">
+                            تا ۱۵٪ تخفیف اختصاصی روی کلکسیون پاییزه با کد <span class="font-serif text-crimson-rose tracking-wider">ROZHAN15</span>
+                        </h2>
+                        <p class="text-sm sm:text-base text-white/80 max-w-2xl leading-relaxed">
+                            فرصت محدود برای تجربه دوخت آتلیه‌ای و پارچه‌های الیاف طبیعی با ارسال اکسپرس و بسته‌بندی هدیه رایگان
+                        </p>
+                    </div>
+                    <div class="lg:col-span-4 flex flex-col sm:flex-row lg:flex-col gap-3 lg:items-end">
+                        <button onclick="copyPromoCode()" class="btn-shimmer bg-white hover:bg-crimson-rose text-crimson-deep font-black text-sm sm:text-base px-8 py-4 rounded-2xl shadow-xl transition-all cursor-pointer">
+                            کپی کد تخفیف ROZHAN15
+                        </button>
+                        <a href="#shop" class="text-center text-xs font-bold text-white/85 hover:text-white underline underline-offset-4 py-1">
+                            مشاهده محصولات دارای تخفیف
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 9. TRUST & BRAND VALUES STRIP ==================== -->
+    <section id="values" class="py-14 sm:py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 reveal">
+                <!-- Value 1 -->
+                <div class="bg-surface-alabaster hover:bg-white border border-charcoal-border hover:border-crimson/35 rounded-3xl p-6 transition-all hover:shadow-card-hover group">
+                    <div class="w-12 h-12 rounded-2xl bg-crimson-lush text-white flex items-center justify-center mb-4 shadow-crimson-glow group-hover:scale-105 transition-transform">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 18.75a1.5 1.5 0 0 1-3 0m3 0a1.5 1.5 0 0 0-3 0m3 0h6m-9 0H3.375a1.125 1.125 0 0 1-1.125-1.125V14.25m17.25 4.5a1.5 1.5 0 0 1-3 0m3 0a1.5 1.5 0 0 0-3 0m3 0h1.125c.621 0 1.129-.504 1.09-1.124a17.902 17.902 0 0 0-3.213-9.193 2.056 2.056 0 0 0-1.58-.86H14.25M16.5 18.75h-2.25m0-11.177v-.958c0-.568-.422-1.048-.987-1.106a48.554 48.554 0 0 0-10.026 0 1.106 1.106 0 0 0-.987 1.106v7.635m12-6.677v6.677m0 4.5v-4.5m0 0h-12" />
+                        </svg>
+                    </div>
+                    <h3 class="text-base font-extrabold text-charcoal">ارسال سریع سراسری</h3>
+                    <p class="text-xs text-charcoal-slate mt-2 leading-relaxed">تحویل اکسپرس در تهران و ارسال فوری با بسته‌بندی ایمن به تمام شهرهای ایران</p>
+                </div>
+
+                <!-- Value 2 -->
+                <div class="bg-surface-alabaster hover:bg-white border border-charcoal-border hover:border-crimson/35 rounded-3xl p-6 transition-all hover:shadow-card-hover group">
+                    <div class="w-12 h-12 rounded-2xl bg-crimson-lush text-white flex items-center justify-center mb-4 shadow-crimson-glow group-hover:scale-105 transition-transform">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75M21 12c0 1.268-.63 2.39-1.593 3.068a3.745 3.745 0 0 1-1.043 3.296 3.745 3.745 0 0 1-3.296 1.043A3.745 3.745 0 0 1 12 21c-1.268 0-2.39-.63-3.068-1.593a3.746 3.746 0 0 1-3.296-1.043 3.745 3.745 0 0 1-1.043-3.296A3.745 3.745 0 0 1 3 12c0-1.268.63-2.39 1.593-3.068a3.745 3.745 0 0 1 1.043-3.296 3.746 3.746 0 0 1 3.296-1.043A3.746 3.746 0 0 1 12 3c1.268 0 2.39.63 3.068 1.593a3.746 3.746 0 0 1 3.296 1.043 3.746 3.746 0 0 1 1.043 3.296A3.745 3.745 0 0 1 21 12Z" />
+                        </svg>
+                    </div>
+                    <h3 class="text-base font-extrabold text-charcoal">ضمانت کیفیت دوخت</h3>
+                    <p class="text-xs text-charcoal-slate mt-2 leading-relaxed">کنترل کیفیت چندمرحله‌ای روی الگو، دوخت و اصالت الیاف طبیعی هر لباس</p>
+                </div>
+
+                <!-- Value 3 -->
+                <div class="bg-surface-alabaster hover:bg-white border border-charcoal-border hover:border-crimson/35 rounded-3xl p-6 transition-all hover:shadow-card-hover group">
+                    <div class="w-12 h-12 rounded-2xl bg-crimson-lush text-white flex items-center justify-center mb-4 shadow-crimson-glow group-hover:scale-105 transition-transform">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0 3.181 3.183a8.25 8.25 0 0 0 13.803-3.7M4.031 9.865a8.25 8.25 0 0 1 13.803-3.7l3.181 3.182m0-4.991v4.99" />
+                        </svg>
+                    </div>
+                    <h3 class="text-base font-extrabold text-charcoal">تعویض سایز رایگان</h3>
+                    <p class="text-xs text-charcoal-slate mt-2 leading-relaxed">تا ۷ روز پس از تحویل امکان تعویض سایز بدون هزینه اضافی برای شما فراهم است</p>
+                </div>
+
+                <!-- Value 4 -->
+                <div class="bg-surface-alabaster hover:bg-white border border-charcoal-border hover:border-crimson/35 rounded-3xl p-6 transition-all hover:shadow-card-hover group">
+                    <div class="w-12 h-12 rounded-2xl bg-crimson-lush text-white flex items-center justify-center mb-4 shadow-crimson-glow group-hover:scale-105 transition-transform">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M20.25 8.511c.884.284 1.5 1.128 1.5 2.097v4.286c0 1.136-.847 2.1-1.98 2.193-.34.027-.68.052-1.02.072v3.091l-3-3c-1.354 0-2.694-.055-4.02-.163a2.115 2.115 0 0 1-.825-.242m9.345-8.334a2.126 2.126 0 0 0-.476-.095 48.64 48.64 0 0 0-8.048 0c-1.131.094-1.976 1.057-1.976 2.192v4.286c0 .837.46 1.58 1.155 1.951m9.345-8.334V6.637c0-1.621-1.152-3.026-2.76-3.235A48.455 48.455 0 0 0 11.25 3c-2.115 0-4.198.137-6.24.402-1.608.209-2.76 1.614-2.76 3.235v6.226c0 1.621 1.152 3.026 2.76 3.235.577.075 1.157.14 1.74.194V21l4.155-4.155" />
+                        </svg>
+                    </div>
+                    <h3 class="text-base font-extrabold text-charcoal">پشتیبانی اختصاصی</h3>
+                    <p class="text-xs text-charcoal-slate mt-2 leading-relaxed">مشاوره رایگان استایل و راهنمای انتخاب دقیق سایز در تمام روزهای هفته</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 10. CUSTOMER REVIEWS STRIP ==================== -->
+    <section class="py-16 sm:py-20 bg-surface-warm border-t border-charcoal-border">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12 reveal">
+                <span class="text-xs font-serif tracking-[0.22em] text-crimson uppercase font-bold">CLIENT STORIES</span>
+                <h2 class="text-2xl sm:text-3xl font-black text-charcoal mt-1">تجربه خریداران رُژان</h2>
+                <p class="text-sm text-charcoal-slate mt-2">دیدگاه واقعی همراهانی که استایل فصل خود را از کلکسیون رُژان انتخاب کرده‌اند</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 reveal">
+                <!-- Review 1 -->
+                <div class="bg-white rounded-3xl p-6 border border-charcoal-border shadow-sm flex flex-col justify-between space-y-4">
+                    <div class="space-y-3">
+                        <div class="flex items-center gap-1 text-crimson text-sm">★★★★★</div>
+                        <p class="text-sm text-charcoal-slate leading-relaxed">
+                            «کیفیت فوتر و رنگ زرشکی پالتو دقیقاً مثل عکس‌ها و حتی در واقعیت زیباتر بود و بسته‌بندی هدیه‌محور حس فوق‌العاده‌ای داشت»
+                        </p>
+                    </div>
+                    <div class="flex items-center gap-3 pt-3 border-t border-charcoal-border/60">
+                        <div class="w-10 h-10 rounded-full bg-crimson-blush text-crimson font-black flex items-center justify-center text-sm">ن</div>
+                        <div>
+                            <h4 class="text-sm font-bold text-charcoal">نگار رادمنش</h4>
+                            <span class="text-[11px] text-charcoal-muted">خریدار پالتو فوتر زرشکی</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Review 2 -->
+                <div class="bg-white rounded-3xl p-6 border border-charcoal-border shadow-sm flex flex-col justify-between space-y-4">
+                    <div class="space-y-3">
+                        <div class="flex items-center gap-1 text-crimson text-sm">★★★★★</div>
+                        <p class="text-sm text-charcoal-slate leading-relaxed">
+                            «بافت یقه‌اسکی فوق‌العاده نرم و سبک است و با راهنمای سایز سایت دقیقاً اندازه تنم بود و کمتر از دو روز به دستم رسید»
+                        </p>
+                    </div>
+                    <div class="flex items-center gap-3 pt-3 border-t border-charcoal-border/60">
+                        <div class="w-10 h-10 rounded-full bg-crimson-blush text-crimson font-black flex items-center justify-center text-sm">پ</div>
+                        <div>
+                            <h4 class="text-sm font-bold text-charcoal">پریا شریفی</h4>
+                            <span class="text-[11px] text-charcoal-muted">خریدار بافت یقه‌اسکی عاجی</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Review 3 -->
+                <div class="bg-white rounded-3xl p-6 border border-charcoal-border shadow-sm flex flex-col justify-between space-y-4">
+                    <div class="space-y-3">
+                        <div class="flex items-center gap-1 text-crimson text-sm">★★★★★</div>
+                        <p class="text-sm text-charcoal-slate leading-relaxed">
+                            «کیف چرم زرشکی نقطه کانونی تمام استایل‌های طوسی و مشکی من شده و ظرافت دوختش واقعاً در سطح برندهای لوکس است»
+                        </p>
+                    </div>
+                    <div class="flex items-center gap-3 pt-3 border-t border-charcoal-border/60">
+                        <div class="w-10 h-10 rounded-full bg-crimson-blush text-crimson font-black flex items-center justify-center text-sm">م</div>
+                        <div>
+                            <h4 class="text-sm font-bold text-charcoal">مهسا کریمی</h4>
+                            <span class="text-[11px] text-charcoal-muted">خریدار کیف چرم دست‌دوز</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 11. MODERN DARK-GRAY & CRIMSON FOOTER ==================== -->
+    <footer class="bg-charcoal text-white pt-16 pb-8 relative overflow-hidden">
+        <!-- Top Crimson Accent Line -->
+        <div class="absolute top-0 inset-x-0 h-1 bg-crimson-lush"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-white/10">
+
+                <!-- Brand Info -->
+                <div class="md:col-span-4 space-y-4">
+                    <div class="flex items-center gap-2.5">
+                        <span class="w-9 h-9 rounded-2xl bg-crimson-lush text-white flex items-center justify-center font-serif font-bold text-lg shadow-crimson-glow">R</span>
+                        <span class="text-2xl font-black tracking-tight">رُژان</span>
+                        <span class="text-xs font-serif tracking-[0.22em] text-crimson-rose">ROZHAN</span>
+                    </div>
+                    <p class="text-sm text-charcoal-muted leading-relaxed max-w-sm">
+                        خانه مد مینیمال با تمرکز بر کیفیت دوخت، پالت‌های رنگی اصیل و تجربه خرید آنلاین در تراز برندهای جهانی
+                    </p>
+                </div>
+
+                <!-- Quick Links -->
+                <div class="md:col-span-2 space-y-3">
+                    <h4 class="text-sm font-bold text-white">دسترسی سریع</h4>
+                    <ul class="space-y-2.5 text-sm text-charcoal-muted">
+                        <li><a href="#collections" class="hover:text-crimson-rose transition-colors">کلکسیون‌ها</a></li>
+                        <li><a href="#shop" class="hover:text-crimson-rose transition-colors">ویترین محصولات</a></li>
+                        <li><a href="#lookbook" class="hover:text-crimson-rose transition-colors">خرید استایل کامل</a></li>
+                        <li><a href="#values" class="hover:text-crimson-rose transition-colors">درباره ما</a></li>
+                    </ul>
+                </div>
+
+                <!-- Customer Care -->
+                <div class="md:col-span-2 space-y-3">
+                    <h4 class="text-sm font-bold text-white">خدمات مشتریان</h4>
+                    <ul class="space-y-2.5 text-sm text-charcoal-muted">
+                        <li><button onclick="openQuickView(1)" class="hover:text-crimson-rose transition-colors">راهنمای سایزبندی</button></li>
+                        <li><button onclick="copyPromoCode()" class="hover:text-crimson-rose transition-colors">کد تخفیف اولین خرید</button></li>
+                        <li><span>تضمین تعویض ۷ روزه</span></li>
+                        <li><span>پشتیبانی: ۰۲۱-۸۸۰۰۴۴۰۰</span></li>
+                    </ul>
+                </div>
+
+                <!-- Newsletter -->
+                <div class="md:col-span-4 space-y-3">
+                    <h4 class="text-sm font-bold text-white">عضویت در خبرنامه اختصاصی</h4>
+                    <p class="text-xs text-charcoal-muted leading-relaxed">
+                        از رونمایی کلکسیون‌های محدود و تخفیف‌های خصوصی رُژان زودتر از همه باخبر شوید
+                    </p>
+                    <form onsubmit="handleNewsletter(event)" class="flex gap-2 pt-1">
+                        <input id="newsletter-email" type="email" required placeholder="ایمیل خود را وارد کنید" class="flex-1 bg-white/10 border border-white/15 rounded-xl px-4 py-2.5 text-sm text-white placeholder-charcoal-muted focus:outline-none focus:border-crimson-vibrant">
+                        <button type="submit" class="bg-crimson-lush hover:opacity-90 text-white text-sm font-bold px-5 py-2.5 rounded-xl transition-all shrink-0 shadow-crimson-glow">عضویت</button>
+                    </form>
+                </div>
+
+            </div>
+
+            <!-- EXACT REQUIRED BOTTOM PORTFOLIO BAR -->
+            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+                <div class="flex items-center gap-2.5 text-sm sm:text-base font-bold text-white">
+                    <span class="w-2.5 h-2.5 rounded-full bg-crimson-vibrant animate-pulse shrink-0"></span>
+                    <span>نمونه کار | برای ثبت سایت مخصوص خود پیام بدهید</span>
+                </div>
+
+                <a
+                    href="https://instagram.com/a.ardalan8"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex items-center gap-2.5 bg-crimson-lush hover:scale-105 text-white text-sm font-bold px-5 py-2.5 rounded-2xl shadow-crimson-glow border border-white/15 transition-all"
+                >
+                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path fill-rule="evenodd" d="M12.315 2c2.43 0 2.784.013 3.808.06 1.064.049 1.791.218 2.427.465a4.902 4.902 0 011.772 1.153 4.902 4.902 0 011.153 1.772c.247.636.416 1.363.465 2.427.048 1.067.06 1.407.06 4.123v.08c0 2.643-.012 2.987-.06 4.043-.049 1.064-.218 1.791-.465 2.427a4.902 4.902 0 01-1.153 1.772 4.902 4.902 0 01-1.772 1.153c-.636.247-1.363.416-2.427.465-1.067.048-1.407.06-4.123.06h-.08c-2.643 0-2.987-.012-4.043-.06-1.064-.049-1.791-.218-2.427-.465a4.902 4.902 0 01-1.772-1.153 4.902 4.902 0 01-1.153-1.772c-.247-.636-.416-1.363-.465-2.427-.047-1.024-.06-1.379-.06-3.808v-.63c0-2.43.013-2.784.06-3.808.049-1.064.218-1.791.465-2.427a4.902 4.902 0 011.153-1.772A4.902 4.902 0 015.45 2.525c.636-.247 1.363-.416 2.427-.465C8.901 2.013 9.256 2 11.685 2h.63zm-.081 1.802h-.468c-2.456 0-2.784.011-3.807.058-.975.045-1.504.207-1.857.344-.467.182-.8.398-1.15.748-.35.35-.566.683-.748 1.15-.137.353-.3.882-.344 1.857-.047 1.023-.058 1.351-.058 3.807v.468c0 2.456.011 2.784.058 3.807.045.975.207 1.504.344 1.857.182.466.399.8.748 1.15.35.35.683.566 1.15.748.353.137.882.3 1.857.344 1.054.048 1.37.058 4.041.058h.08c2.597 0 2.917-.01 3.96-.058.976-.045 1.505-.207 1.858-.344.466-.182.8-.398 1.15-.748.35-.35.566-.683.748-1.15.137-.353.3-.882.344-1.857.048-1.055.058-1.37.058-4.041v-.08c0-2.597-.01-2.917-.058-3.96-.045-.976-.207-1.505-.344-1.858a3.097 3.097 0 00-.748-1.15 3.098 3.098 0 00-1.15-.748c-.353-.137-.882-.3-1.857-.344-1.023-.047-1.351-.058-3.807-.058zM12 6.865a5.135 5.135 0 110 10.27 5.135 5.135 0 010-10.27zm0 1.802a3.333 3.333 0 100 6.666 3.333 3.333 0 000-6.666zm5.338-3.205a1.2 1.2 0 110 2.4 1.2 1.2 0 010-2.4z" clip-rule="evenodd" />
+                    </svg>
+                    <span dir="ltr" class="tracking-wide font-sans">a.ardalan8</span>
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== INTERACTIVE MODALS & DRAWERS ==================== -->
+
+    <!-- 1. MOBILE SLIDE-OUT MENU -->
+    <div id="mobile-menu" class="fixed inset-0 z-50 hidden">
+        <div onclick="toggleMobileMenu(false)" class="absolute inset-0 bg-charcoal/60 backdrop-blur-sm"></div>
+        <div class="relative w-72 max-w-[85vw] h-full bg-white shadow-2xl p-6 flex flex-col justify-between">
+            <div>
+                <div class="flex items-center justify-between pb-5 border-b border-charcoal-border">
+                    <span class="text-xl font-black text-charcoal">رُژان <span class="text-xs font-serif text-crimson">ROZHAN</span></span>
+                    <button onclick="toggleMobileMenu(false)" class="p-2 text-charcoal-slate hover:text-crimson rounded-xl">✕</button>
+                </div>
+                <nav class="flex flex-col gap-2 mt-6 text-sm font-bold text-charcoal">
+                    <a href="#collections" onclick="toggleMobileMenu(false)" class="p-3 rounded-xl hover:bg-crimson-blush hover:text-crimson">کلکسیون‌ها</a>
+                    <a href="#shop" onclick="toggleMobileMenu(false); filterProducts('all')" class="p-3 rounded-xl hover:bg-crimson-blush hover:text-crimson">محصولات</a>
+                    <a href="#lookbook" onclick="toggleMobileMenu(false)" class="p-3 rounded-xl hover:bg-crimson-blush hover:text-crimson">استایل کامل</a>
+                    <a href="#values" onclick="toggleMobileMenu(false)" class="p-3 rounded-xl hover:bg-crimson-blush hover:text-crimson">درباره ما</a>
+                </nav>
+            </div>
+            <div class="pt-5 border-t border-charcoal-border text-xs text-charcoal-slate">
+                کد تخفیف ۱۵٪: <span class="font-serif font-bold text-crimson">ROZHAN15</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- 2. LIVE SEARCH OVERLAY -->
+    <div id="search-modal" class="fixed inset-0 z-50 hidden flex items-start justify-center pt-16 sm:pt-24 px-4">
+        <div onclick="toggleSearchModal(false)" class="absolute inset-0 bg-charcoal/60 backdrop-blur-sm"></div>
+        <div class="relative w-full max-w-2xl bg-white rounded-3xl shadow-2xl border border-charcoal-border overflow-hidden">
+            <div class="flex items-center gap-3 p-4 sm:p-5 border-b border-charcoal-border">
+                <svg class="w-5 h-5 text-crimson shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z" />
+                </svg>
+                <input id="search-input" oninput="handleLiveSearch(this.value)" type="text" placeholder="جستجوی پالتو، کت، بافت، کیف چرم" class="w-full text-sm sm:text-base text-charcoal focus:outline-none">
+                <button onclick="toggleSearchModal(false)" class="p-1.5 text-charcoal-muted hover:text-charcoal rounded-lg">✕</button>
+            </div>
+            <div id="search-results" class="max-h-96 overflow-y-auto p-4 divide-y divide-charcoal-border/60">
+                <!-- Results injected dynamically -->
+            </div>
+        </div>
+    </div>
+
+    <!-- 3. QUICK VIEW MODAL -->
+    <div id="quickview-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4">
+        <div onclick="closeQuickView()" class="absolute inset-0 bg-charcoal/65 backdrop-blur-sm"></div>
+        <div class="relative w-full max-w-3xl bg-white rounded-3xl shadow-2xl border border-charcoal-border overflow-hidden max-h-[90vh] overflow-y-auto">
+            <button onclick="closeQuickView()" class="absolute top-4 left-4 z-10 w-9 h-9 rounded-full bg-white/95 hover:bg-crimson hover:text-white text-charcoal flex items-center justify-center shadow-sm transition-colors">✕</button>
+            <div id="quickview-content" class="grid grid-cols-1 md:grid-cols-2">
+                <!-- Injected dynamically -->
+            </div>
+        </div>
+    </div>
+
+    <!-- 4. SHOPPING CART SLIDE-OVER DRAWER -->
+    <div id="cart-drawer" class="fixed inset-0 z-50 hidden">
+        <div onclick="toggleCartDrawer(false)" class="absolute inset-0 bg-charcoal/60 backdrop-blur-sm"></div>
+        <div class="absolute top-0 left-0 h-full w-full max-w-md bg-white shadow-2xl flex flex-col">
+            <div class="p-5 border-b border-charcoal-border flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                    <h3 class="text-lg font-black text-charcoal">سبد خرید</h3>
+                    <span id="cart-drawer-count" class="text-xs bg-crimson-blush text-crimson font-bold px-2.5 py-0.5 rounded-full">۰ کالا</span>
+                </div>
+                <button onclick="toggleCartDrawer(false)" class="p-2 text-charcoal-slate hover:text-crimson rounded-xl">✕</button>
+            </div>
+
+            <!-- Free Shipping Progress Bar -->
+            <div class="px-5 py-3.5 bg-surface-alabaster border-b border-charcoal-border">
+                <p id="shipping-text" class="text-xs font-semibold text-charcoal-slate mb-2"></p>
+                <div class="w-full h-2 bg-charcoal-border rounded-full overflow-hidden">
+                    <div id="shipping-bar" class="h-full bg-crimson-lush rounded-full transition-all duration-500" style="width: 0%"></div>
+                </div>
+            </div>
+
+            <!-- Cart Items -->
+            <div id="cart-items" class="flex-1 overflow-y-auto p-5 space-y-4">
+                <!-- Injected dynamically -->
+            </div>
+
+            <!-- Cart Footer -->
+            <div id="cart-footer" class="p-5 border-t border-charcoal-border bg-surface-alabaster space-y-4">
+                <div class="flex gap-2">
+                    <input id="promo-input" type="text" placeholder="کد تخفیف (ROZHAN15)" class="flex-1 bg-white border border-charcoal-border rounded-xl px-3.5 py-2.5 text-xs text-charcoal focus:outline-none focus:border-crimson">
+                    <button onclick="applyPromoCode()" class="bg-charcoal hover:bg-crimson-lush text-white text-xs font-bold px-4 py-2.5 rounded-xl transition-all">اعمال</button>
+                </div>
+
+                <div class="space-y-2 text-sm">
+                    <div class="flex justify-between text-charcoal-slate">
+                        <span>جمع کل کالاها</span>
+                        <span id="cart-subtotal">۰ تومان</span>
+                    </div>
+                    <div id="cart-discount-row" class="hidden flex justify-between text-crimson font-bold">
+                        <span>تخفیف (۱۵٪ ROZHAN15)</span>
+                        <span id="cart-discount">۰ تومان</span>
+                    </div>
+                    <div class="flex justify-between font-black text-charcoal text-base pt-2 border-t border-charcoal-border">
+                        <span>مبلغ قابل پرداخت</span>
+                        <span id="cart-total">۰ تومان</span>
+                    </div>
+                </div>
+
+                <button onclick="openCheckoutModal()" class="btn-shimmer w-full bg-crimson-lush text-white font-bold py-3.5 rounded-2xl shadow-crimson-glow transition-all">
+                    تکمیل سفارش
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 5. WISHLIST SLIDE-OVER DRAWER -->
+    <div id="wishlist-drawer" class="fixed inset-0 z-50 hidden">
+        <div onclick="toggleWishlistDrawer(false)" class="absolute inset-0 bg-charcoal/60 backdrop-blur-sm"></div>
+        <div class="absolute top-0 left-0 h-full w-full max-w-md bg-white shadow-2xl flex flex-col">
+            <div class="p-5 border-b border-charcoal-border flex items-center justify-between">
+                <h3 class="text-lg font-black text-charcoal">علاقه‌مندی‌های شما</h3>
+                <button onclick="toggleWishlistDrawer(false)" class="p-2 text-charcoal-slate hover:text-crimson rounded-xl">✕</button>
+            </div>
+            <div id="wishlist-items" class="flex-1 overflow-y-auto p-5 space-y-4">
+                <!-- Injected dynamically -->
+            </div>
+        </div>
+    </div>
+
+    <!-- 6. DEMO CHECKOUT MODAL -->
+    <div id="checkout-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4">
+        <div onclick="closeCheckoutModal()" class="absolute inset-0 bg-charcoal/65 backdrop-blur-sm"></div>
+        <div class="relative w-full max-w-md bg-white rounded-3xl shadow-2xl border border-charcoal-border p-6 sm:p-8 text-center">
+            <div id="checkout-form-view" class="space-y-5 text-right">
+                <div class="flex items-center justify-between">
+                    <h3 class="text-xl font-black text-charcoal">تکمیل سفارش</h3>
+                    <button onclick="closeCheckoutModal()" class="text-charcoal-muted hover:text-charcoal">✕</button>
+                </div>
+                <p class="text-xs text-charcoal-slate">مشخصات تحویل سفارش خود را بررسی و تایید کنید</p>
+                <form onsubmit="submitDemoOrder(event)" class="space-y-3.5">
+                    <div>
+                        <label class="text-xs font-bold text-charcoal-slate block mb-1">نام و نام خانوادگی</label>
+                        <input type="text" required value="سارا محمدی" class="w-full bg-surface-alabaster border border-charcoal-border rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-crimson">
+                    </div>
+                    <div>
+                        <label class="text-xs font-bold text-charcoal-slate block mb-1">شماره تماس</label>
+                        <input type="tel" required value="۰۹۱۲۳۴۵۶۷۸۹" class="w-full bg-surface-alabaster border border-charcoal-border rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-crimson">
+                    </div>
+                    <div>
+                        <label class="text-xs font-bold text-charcoal-slate block mb-1">آدرس تحویل</label>
+                        <input type="text" required value="تهران، خیابان فرشته، پلاک ۱۲" class="w-full bg-surface-alabaster border border-charcoal-border rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-crimson">
+                    </div>
+                    <button type="submit" class="btn-shimmer w-full bg-crimson-lush text-white font-bold py-3.5 rounded-2xl shadow-crimson-glow transition-all mt-2">
+                        ثبت نهایی سفارش
+                    </button>
+                </form>
+            </div>
+
+            <!-- Confirmation View -->
+            <div id="checkout-success-view" class="hidden py-6 space-y-4">
+                <div class="w-16 h-16 rounded-full bg-crimson-blush text-crimson flex items-center justify-center mx-auto animate-check-pop">
+                    <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" />
+                    </svg>
+                </div>
+                <h3 class="text-xl font-black text-charcoal">سفارش شما با موفقیت ثبت شد</h3>
+                <p class="text-sm text-charcoal-slate leading-relaxed">
+                    کد پیگیری: <span class="font-serif font-bold text-crimson">RZH-84920</span><br>
+                    بسته‌بندی اختصاصی رُژان به زودی برای شما ارسال خواهد شد
+                </p>
+                <button onclick="closeCheckoutModal()" class="bg-charcoal hover:bg-crimson-lush text-white text-sm font-bold px-6 py-2.5 rounded-xl transition-all">
+                    بازگشت به فروشگاه
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 7. TOAST NOTIFICATION CONTAINER -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- ==================== APPLICATION LOGIC (JAVASCRIPT) ==================== -->
+    <script>
+        /**
+         * 1. PRODUCT CATALOG DATA (8 Curated Luxury Items)
+         */
+        const products = [
+            {
+                id: 1,
+                title: "پالتو فوتر زرشکی کلاسیک",
+                category: "coats",
+                categoryLabel: "مانتو و پالتو",
+                price: 4850000,
+                oldPrice: 5400000,
+                discount: 10,
+                badge: "پرفروش",
+                isNew: true,
+                popularity: 98,
+                image: "https://images.unsplash.com/photo-1548624313-0396c75e4b1a?auto=format&fit=crop&w=700&q=80",
+                colors: [
+                    { name: "زرشکی عمیق", hex: "#9E1B32" },
+                    { name: "طوسی ذغالی", hex: "#3F3F46" },
+                    { name: "سفید عاجی", hex: "#F4F4F5" }
+                ],
+                fabric: "۸۰٪ پشم طبیعی مرینوس و ۲۰٪ کشمیر با آستر ساتن ابریشم",
+                description: "پالتو بلند با برش کلاسیک و یقه انگلیسی طراحی‌شده برای استایل‌های رسمی و روزمره شیک در روزهای سرد"
+            },
+            {
+                id: 2,
+                title: "کت تک طوسی ملانژ",
+                category: "coats",
+                categoryLabel: "مانتو و پالتو",
+                price: 3650000,
+                oldPrice: null,
+                discount: 0,
+                badge: "جدید",
+                isNew: true,
+                popularity: 92,
+                image: "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=700&q=80",
+                colors: [
+                    { name: "طوسی ملانژ", hex: "#71717A" },
+                    { name: "زرشکی", hex: "#9E1B32" }
+                ],
+                fabric: "۶۵٪ پشم فاستونی و ۳۵٪ ویسکوز تنفس‌پذیر",
+                description: "کت تک ساختاریافته با دکمه‌های صدفی و برش معماری سرشانه قابل ست شدن با شلوار پارچه‌ای یا جین"
+            },
+            {
+                id: 3,
+                title: "بافت یقه‌اسکی سفید عاجی",
+                category: "casual",
+                categoryLabel: "استایل کژوال",
+                price: 1890000,
+                oldPrice: 2250000,
+                discount: 16,
+                badge: "تخفیف ویژه",
+                isNew: false,
+                popularity: 95,
+                image: "https://images.unsplash.com/photo-1576566588028-4147f3842f27?auto=format&fit=crop&w=700&q=80",
+                colors: [
+                    { name: "سفید عاجی", hex: "#F9F9FA" },
+                    { name: "طوسی روشن", hex: "#D4D4D8" },
+                    { name: "زرشکی", hex: "#9E1B32" }
+                ],
+                fabric: "۱۰۰٪ کشمیر نرم درجه یک بدون پرزدهی",
+                description: "بافت لطیف با یقه اسکی استاندارد و بافت ریز انتخابی ایده‌آل برای لایه‌بندی زیر پالتو و ترنچ‌کت"
+            },
+            {
+                id: 4,
+                title: "ترنچ‌کت مینیمال ذغالی",
+                category: "coats",
+                categoryLabel: "مانتو و پالتو",
+                price: 4200000,
+                oldPrice: null,
+                discount: 0,
+                badge: "جدید",
+                isNew: true,
+                popularity: 88,
+                image: "https://images.unsplash.com/photo-1539533018447-63fcce2678e3?auto=format&fit=crop&w=700&q=80",
+                colors: [
+                    { name: "طوسی ذغالی", hex: "#27272A" },
+                    { name: "سفید استخوانی", hex: "#E4E4E7" }
+                ],
+                fabric: "کتان ضدآب گاباردین با کمربند هم‌جنس",
+                description: "ترنچ‌کت چهارفصل با فرم آزاد و کمربند قابل تنظیم مقاوم در برابر باران‌های پاییزی"
+            },
+            {
+                id: 5,
+                title: "شومیز ابریشمی سفید",
+                category: "formal",
+                categoryLabel: "لباس مجلسی",
+                price: 2150000,
+                oldPrice: null,
+                discount: 0,
+                badge: "پرفروش",
+                isNew: false,
+                popularity: 91,
+                image: "https://images.unsplash.com/photo-1598554747436-c9293d6a588f?auto=format&fit=crop&w=700&q=80",
+                colors: [
+                    { name: "سفید خالص", hex: "#FFFFFF" },
+                    { name: "زرشکی", hex: "#9E1B32" }
+                ],
+                fabric: "۱۰۰٪ ابریشم طبیعی با درخشش مات",
+                description: "شومیز کلاسیک با دکمه‌های مخفی و سرآستین بلند نمادی از سادگی و وقار در استایل اداری و مهمانی"
+            },
+            {
+                id: 6,
+                title: "کیف چرم دست‌دوز زرشکی",
+                category: "accessories",
+                categoryLabel: "اکسسوری لوکس",
+                price: 2950000,
+                oldPrice: 3400000,
+                discount: 13,
+                badge: "تخفیف ویژه",
+                isNew: true,
+                popularity: 97,
+                image: "https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=700&q=80",
+                colors: [
+                    { name: "زرشکی عمیق", hex: "#9E1B32" },
+                    { name: "مشکی ذغالی", hex: "#1C1C21" }
+                ],
+                fabric: "چرم طبیعی گاوی دباغی گیاهی با یراق‌آلات نقره‌ای مات",
+                description: "کیف دستی ساختاریافته با بند دوشی جداشونده نقطه کانونی بی‌نقص برای استایل‌های مونوکروم طوسی و سفید"
+            },
+            {
+                id: 7,
+                title: "شلوار پارچه‌ای پیلی‌دار طوسی",
+                category: "casual",
+                categoryLabel: "استایل کژوال",
+                price: 2350000,
+                oldPrice: null,
+                discount: 0,
+                badge: "",
+                isNew: false,
+                popularity: 85,
+                image: "https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?auto=format&fit=crop&w=700&q=80",
+                colors: [
+                    { name: "طوسی نقره‌ای", hex: "#A1A1AA" },
+                    { name: "طوسی تیره", hex: "#3F3F46" }
+                ],
+                fabric: "کرپ پشمی ریزبافت با ریزش عالی",
+                description: "شلوار کمر بلند با دو پیلی ظریف در جلو و دمپای راسته کشیده‌تر نشان‌دهنده قد و فوق‌العاده راحت"
+            },
+            {
+                id: 8,
+                title: "پیراهن میدی مجلسی زرشکی",
+                category: "formal",
+                categoryLabel: "لباس مجلسی",
+                price: 3450000,
+                oldPrice: 3900000,
+                discount: 12,
+                badge: "جدید",
+                isNew: true,
+                popularity: 94,
+                image: "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=700&q=80",
+                colors: [
+                    { name: "زرشکی", hex: "#9E1B32" },
+                    { name: "طوسی ذغالی", hex: "#27272A" }
+                ],
+                fabric: "ویسکوز و ابریشم با تن‌خور رها و درخشش لطیف",
+                description: "پیراهن میدی با خط کمر مشخص و یقه قایقی ظریف مناسب برای قرارهای عصرانه و دورهمی‌های رسمی"
+            }
+        ];
+
+        const lookbookProductIds = [1, 3, 6];
+
+        /**
+         * 2. APPLICATION STATE
+         */
+        let currentCategory = 'all';
+        let cart = [];
+        let wishlist = [1, 6];
+        let promoApplied = false;
+        let qvSelectedColorIdx = 0;
+        let qvSelectedSize = 'M';
+        let qvQuantity = 1;
+
+        const FREE_SHIPPING_THRESHOLD = 3000000;
+
+        /**
+         * 3. UTILITY FUNCTIONS
+         */
+        function formatPrice(num) {
+            return num.toLocaleString('fa-IR') + ' تومان';
+        }
+        function toPersianNum(num) {
+            return num.toLocaleString('fa-IR');
+        }
+
+        function handleImageFallback(img, label) {
+            img.onerror = null;
+            const svg = `
+                <svg xmlns="http://www.w3.org/2000/svg" width="600" height="750" viewBox="0 0 600 750">
+                    <defs>
+                        <linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#FFF1F4"/>
+                            <stop offset="100%" stop-color="#E4E4E7"/>
+                        </linearGradient>
+                    </defs>
+                    <rect width="600" height="750" fill="url(#g)"/>
+                    <circle cx="300" cy="340" r="80" fill="#9E1B32" opacity="0.12"/>
+                    <text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="#7A1024" font-family="sans-serif" font-size="24" font-weight="bold">${label}</text>
+                </svg>
+            `;
+            img.src = 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
+        }
+
+        function showToast(message) {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            toast.className = 'pointer-events-auto bg-charcoal text-white text-xs sm:text-sm font-semibold px-4 py-3 rounded-2xl shadow-2xl border border-crimson/40 flex items-center gap-2.5 transform translate-y-4 opacity-0 transition-all duration-300';
+            toast.innerHTML = `<span class="w-2.5 h-2.5 rounded-full bg-crimson-vibrant shrink-0"></span><span>${message}</span>`;
+            container.appendChild(toast);
+
+            requestAnimationFrame(() => {
+                toast.classList.remove('translate-y-4', 'opacity-0');
+            });
+
+            setTimeout(() => {
+                toast.classList.add('translate-y-2', 'opacity-0');
+                setTimeout(() => toast.remove(), 300);
+            }, 2800);
+        }
+
+        function copyPromoCode() {
+            const tempInput = document.createElement('input');
+            tempInput.value = 'ROZHAN15';
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+            showToast('کد تخفیف ROZHAN15 با موفقیت کپی شد');
+        }
+
+        /**
+         * 4. PRODUCT GRID RENDERING & FILTERING
+         */
+        function filterProducts(category) {
+            currentCategory = category;
+            document.querySelectorAll('.cat-tab').forEach(btn => {
+                if (btn.dataset.cat === category) {
+                    btn.className = 'cat-tab px-4 py-2 rounded-full text-xs sm:text-sm font-bold whitespace-nowrap transition-all bg-crimson-lush text-white shadow-crimson-glow';
+                } else {
+                    btn.className = 'cat-tab px-4 py-2 rounded-full text-xs sm:text-sm font-semibold whitespace-nowrap transition-all bg-white text-charcoal-slate hover:text-crimson border border-charcoal-border';
+                }
+            });
+            renderProducts();
+        }
+
+        function jumpToCategory(category) {
+            filterProducts(category);
+            document.getElementById('shop').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function renderProducts() {
+            const grid = document.getElementById('product-grid');
+            const sortVal = document.getElementById('sort-select').value;
+
+            let filtered = currentCategory === 'all'
+                ? [...products]
+                : products.filter(p => p.category === currentCategory);
+
+            if (sortVal === 'popular') filtered.sort((a, b) => b.popularity - a.popularity);
+            if (sortVal === 'newest') filtered.sort((a, b) => (b.isNew ? 1 : 0) - (a.isNew ? 1 : 0));
+            if (sortVal === 'price-asc') filtered.sort((a, b) => a.price - b.price);
+            if (sortVal === 'price-desc') filtered.sort((a, b) => b.price - a.price);
+
+            grid.innerHTML = filtered.map(p => {
+                const isWished = wishlist.includes(p.id);
+                return `
+                    <article class="bg-white rounded-3xl border border-charcoal-border overflow-hidden group hover:shadow-card-hover hover:border-crimson/30 transition-all duration-300 flex flex-col">
+                        <!-- Image Frame -->
+                        <div class="relative aspect-[3/4] bg-surface-cool overflow-hidden">
+                            <img
+                                src="${p.image}"
+                                alt="${p.title}"
+                                onclick="openQuickView(${p.id})"
+                                class="w-full h-full object-cover img-zoom cursor-pointer"
+                                onerror="handleImageFallback(this, '${p.title}')"
+                            >
+                            <!-- Subtle Crimson Hover Tint -->
+                            <div class="absolute inset-0 bg-crimson-deep/0 group-hover:bg-crimson-deep/15 transition-colors duration-500 pointer-events-none"></div>
+
+                            <!-- Badges -->
+                            <div class="absolute top-3.5 right-3.5 flex flex-col gap-1.5 items-start">
+                                ${p.badge ? `
+                                    <span class="bg-crimson-lush text-white text-[10px] font-bold px-3 py-1 rounded-full shadow-sm">
+                                        ${p.badge}
+                                    </span>
+                                ` : ''}
+                                ${p.discount ? `
+                                    <span class="bg-charcoal text-white text-[10px] font-bold px-2.5 py-0.5 rounded-full">
+                                        ${toPersianNum(p.discount)}٪ تخفیف
+                                    </span>
+                                ` : ''}
+                            </div>
+
+                            <!-- Wishlist Heart -->
+                            <button onclick="toggleWishlist(${p.id})" class="absolute top-3.5 left-3.5 w-9 h-9 rounded-full bg-white/90 hover:bg-white flex items-center justify-center shadow-sm transition-transform hover:scale-110 cursor-pointer" aria-label="علاقه‌مندی">
+                                <svg class="w-4 h-4 ${isWished ? 'fill-crimson text-crimson' : 'text-charcoal'}" fill="${isWished ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12Z" />
+                                </svg>
+                            </button>
+
+                            <!-- Hover Quick-Add Size Bar -->
+                            <div class="absolute inset-x-3 bottom-3 bg-white/95 backdrop-blur-md rounded-2xl p-2.5 shadow-xl translate-y-4 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-300">
+                                <div class="flex items-center justify-between text-[11px] text-charcoal-slate mb-1.5 px-1">
+                                    <span>افزودن سریع سایز:</span>
+                                    <button onclick="openQuickView(${p.id})" class="text-crimson font-bold hover:underline">مشاهده سریع</button>
+                                </div>
+                                <div class="grid grid-cols-4 gap-1.5">
+                                    ${['S', 'M', 'L', 'XL'].map(size => `
+                                        <button onclick="addToCart(${p.id}, '${size}', '${p.colors[0].name}')" class="py-1.5 rounded-xl bg-surface-cool hover:bg-crimson-lush hover:text-white text-xs font-serif font-bold text-charcoal transition-all cursor-pointer">
+                                            ${size}
+                                        </button>
+                                    `).join('')}
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Card Details -->
+                        <div class="p-4 sm:p-5 flex-1 flex flex-col justify-between">
+                            <div>
+                                <div class="flex items-center justify-between gap-2">
+                                    <span class="text-[11px] text-charcoal-muted font-semibold">${p.categoryLabel}</span>
+                                    <div class="flex items-center gap-1.5">
+                                        ${p.colors.map(c => `
+                                            <span class="w-3.5 h-3.5 rounded-full border border-charcoal-border shadow-inner" style="background-color: ${c.hex}" title="${c.name}"></span>
+                                        `).join('')}
+                                    </div>
+                                </div>
+                                <h3 onclick="openQuickView(${p.id})" class="text-sm sm:text-base font-extrabold text-charcoal mt-1.5 hover:text-crimson transition-colors cursor-pointer line-clamp-1">
+                                    ${p.title}
+                                </h3>
+                            </div>
+                            <div class="flex items-end justify-between mt-3 pt-3 border-t border-charcoal-border/70">
+                                <div>
+                                    ${p.oldPrice ? `<span class="block text-[11px] text-charcoal-muted line-through">${formatPrice(p.oldPrice)}</span>` : ''}
+                                    <span class="text-sm font-black text-crimson">${formatPrice(p.price)}</span>
+                                </div>
+                                <button onclick="openQuickView(${p.id})" class="text-xs font-bold text-charcoal-slate hover:text-crimson transition-colors">جزئیات</button>
+                            </div>
+                        </div>
+                    </article>
+                `;
+            }).join('');
+        }
+
+        /**
+         * 5. INTERACTIVE LOOKBOOK (SHOP THE LOOK - DARK CHARCOAL CARD)
+         */
+        function selectLookbookItem(idx) {
+            const product = products.find(p => p.id === lookbookProductIds[idx]);
+
+            [0, 1, 2].forEach(i => {
+                const btn = document.getElementById(`hotspot-${i}`);
+                if (i === idx) {
+                    btn.className = 'hotspot-btn absolute w-10 h-10 rounded-full bg-crimson-lush text-white flex items-center justify-center shadow-lg hotspot-pulse border-2 border-white transition-transform scale-110 cursor-pointer';
+                } else {
+                    btn.className = 'hotspot-btn absolute w-10 h-10 rounded-full bg-white text-crimson flex items-center justify-center shadow-lg border-2 border-crimson transition-transform hover:scale-110 cursor-pointer';
+                }
+            });
+
+            const card = document.getElementById('lookbook-card');
+            card.innerHTML = `
+                <div class="flex items-center justify-between mb-5">
+                    <span class="text-xs font-bold text-crimson-rose bg-crimson/25 border border-crimson/40 px-3 py-1 rounded-full">آیتم ${toPersianNum(idx + 1)} از ۳</span>
+                    <div class="flex gap-1.5">
+                        ${[0, 1, 2].map(i => `
+                            <button onclick="selectLookbookItem(${i})" class="h-2 rounded-full transition-all ${i === idx ? 'bg-crimson-vibrant w-7' : 'bg-white/25 w-2.5'}"></button>
+                        `).join('')}
+                    </div>
+                </div>
+
+                <div class="flex gap-4 items-center mb-5">
+                    <img src="${product.image}" alt="${product.title}" class="w-24 h-28 object-cover rounded-2xl border border-white/15 shrink-0" onerror="handleImageFallback(this, '${product.title}')">
+                    <div>
+                        <span class="text-xs text-crimson-rose font-semibold">${product.categoryLabel}</span>
+                        <h3 class="text-lg font-black text-white mt-0.5">${product.title}</h3>
+                        <p class="text-base font-black text-crimson-rose mt-1.5">${formatPrice(product.price)}</p>
+                    </div>
+                </div>
+
+                <p class="text-xs sm:text-sm text-white/80 leading-relaxed mb-5 bg-white/5 p-3.5 rounded-2xl border border-white/10">
+                    ${product.description}
+                </p>
+
+                <div class="mb-5">
+                    <span class="text-xs font-bold text-white/80 block mb-2">انتخاب سایز:</span>
+                    <div class="grid grid-cols-4 gap-2">
+                        ${['S', 'M', 'L', 'XL'].map(s => `
+                            <button onclick="selectLookbookSize(this, '${s}')" class="lb-size-btn py-2 rounded-xl text-xs font-serif font-bold border transition-all ${s === 'M' ? 'bg-white text-charcoal border-white' : 'bg-white/5 text-white border-white/15 hover:border-crimson-vibrant'}">${s}</button>
+                        `).join('')}
+                    </div>
+                </div>
+
+                <button onclick="addToCart(${product.id}, window.lbSelectedSize || 'M', '${product.colors[0].name}')" class="btn-shimmer w-full bg-crimson-lush text-white font-bold py-3.5 rounded-2xl shadow-crimson-glow transition-all flex items-center justify-center gap-2 cursor-pointer">
+                    <span>افزودن به سبد خرید</span>
+                </button>
+            `;
+            window.lbSelectedSize = 'M';
+        }
+
+        function selectLookbookSize(btn, size) {
+            window.lbSelectedSize = size;
+            document.querySelectorAll('.lb-size-btn').forEach(b => {
+                b.className = 'lb-size-btn py-2 rounded-xl text-xs font-serif font-bold border transition-all bg-white/5 text-white border-white/15 hover:border-crimson-vibrant';
+            });
+            btn.className = 'lb-size-btn py-2 rounded-xl text-xs font-serif font-bold border transition-all bg-white text-charcoal border-white';
+        }
+
+        /**
+         * 6. QUICK VIEW MODAL
+         */
+        function openQuickView(productId) {
+            const p = products.find(item => item.id === productId);
+            if (!p) return;
+
+            qvSelectedColorIdx = 0;
+            qvSelectedSize = 'M';
+            qvQuantity = 1;
+
+            const content = document.getElementById('quickview-content');
+            content.innerHTML = `
+                <div class="bg-surface-cool aspect-[4/5] md:aspect-auto">
+                    <img src="${p.image}" alt="${p.title}" class="w-full h-full object-cover" onerror="handleImageFallback(this, '${p.title}')">
+                </div>
+                <div class="p-6 sm:p-8 flex flex-col justify-between space-y-5">
+                    <div class="space-y-4">
+                        <div>
+                            <span class="text-xs font-bold text-crimson">${p.categoryLabel}</span>
+                            <h3 class="text-xl sm:text-2xl font-black text-charcoal mt-1">${p.title}</h3>
+                            <div class="flex items-center gap-3 mt-2">
+                                <p class="text-lg font-black text-crimson">${formatPrice(p.price)}</p>
+                                ${p.oldPrice ? `<span class="text-xs text-charcoal-muted line-through">${formatPrice(p.oldPrice)}</span>` : ''}
+                            </div>
+                        </div>
+
+                        <p class="text-xs sm:text-sm text-charcoal-slate leading-relaxed">${p.description}</p>
+                        <p class="text-xs text-charcoal-slate bg-surface-alabaster p-3 rounded-xl border border-charcoal-border">
+                            <strong>الیاف:</strong> ${p.fabric}
+                        </p>
+
+                        <!-- Colors -->
+                        <div>
+                            <span class="text-xs font-bold text-charcoal block mb-2">رنگ: <span id="qv-color-name" class="text-charcoal-slate font-normal">${p.colors[0].name}</span></span>
+                            <div class="flex gap-2">
+                                ${p.colors.map((c, idx) => `
+                                    <button onclick="selectQvColor(${idx}, '${c.name}')" class="qv-color-btn w-7 h-7 rounded-full border-2 transition-all ${idx === 0 ? 'border-crimson scale-110' : 'border-charcoal-border'}" style="background-color: ${c.hex}" title="${c.name}"></button>
+                                `).join('')}
+                            </div>
+                        </div>
+
+                        <!-- Size Pills + Interactive Size Guide -->
+                        <div>
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="text-xs font-bold text-charcoal">انتخاب سایز:</span>
+                                <button onclick="document.getElementById('size-guide-table').classList.toggle('hidden')" class="text-xs text-crimson font-bold hover:underline">راهنمای سایز</button>
+                            </div>
+                            <div class="grid grid-cols-4 gap-2">
+                                ${['S', 'M', 'L', 'XL'].map(s => `
+                                    <button onclick="selectQvSize(this, '${s}')" class="qv-size-btn py-2 rounded-xl text-xs font-serif font-bold border transition-all ${s === 'M' ? 'bg-charcoal text-white border-charcoal' : 'bg-white text-charcoal border-charcoal-border hover:border-crimson'}">${s}</button>
+                                `).join('')}
+                            </div>
+
+                            <div id="size-guide-table" class="hidden mt-3 bg-surface-alabaster rounded-xl p-3 border border-charcoal-border text-[11px]">
+                                <table class="w-full text-center">
+                                    <thead class="text-charcoal border-b border-charcoal-border">
+                                        <tr><th class="py-1">سایز</th><th class="py-1">دور سینه (cm)</th><th class="py-1">دور کمر (cm)</th></tr>
+                                    </thead>
+                                    <tbody class="text-charcoal-slate divide-y divide-charcoal-border/50">
+                                        <tr><td class="py-1 font-serif font-bold">S</td><td>۸۶-۹۰</td><td>۶۶-۷۰</td></tr>
+                                        <tr><td class="py-1 font-serif font-bold">M</td><td>۹۱-۹۵</td><td>۷۱-۷۵</td></tr>
+                                        <tr><td class="py-1 font-serif font-bold">L</td><td>۹۶-۱۰۲</td><td>۷۶-۸۲</td></tr>
+                                        <tr><td class="py-1 font-serif font-bold">XL</td><td>۱۰۳-۱۰۸</td><td>۸۳-۸۸</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center gap-3 pt-2">
+                        <div class="flex items-center border border-charcoal-border rounded-xl bg-surface-alabaster">
+                            <button onclick="updateQvQty(-1)" class="px-3 py-2.5 text-charcoal hover:text-crimson font-bold">−</button>
+                            <span id="qv-qty" class="px-2 text-sm font-bold">۱</span>
+                            <button onclick="updateQvQty(1)" class="px-3 py-2.5 text-charcoal hover:text-crimson font-bold">+</button>
+                        </div>
+                        <button onclick="addToCart(${p.id}, qvSelectedSize, products.find(x=>x.id===${p.id}).colors[qvSelectedColorIdx].name, qvQuantity); closeQuickView();" class="btn-shimmer flex-1 bg-crimson-lush text-white font-bold py-3 rounded-xl shadow-crimson-glow transition-all text-sm">
+                            افزودن به سبد خرید
+                        </button>
+                    </div>
+                </div>
+            `;
+
+            document.getElementById('quickview-modal').classList.remove('hidden');
+        }
+
+        function closeQuickView() {
+            document.getElementById('quickview-modal').classList.add('hidden');
+        }
+
+        function selectQvColor(idx, name) {
+            qvSelectedColorIdx = idx;
+            document.getElementById('qv-color-name').textContent = name;
+            document.querySelectorAll('.qv-color-btn').forEach((b, i) => {
+                b.className = `qv-color-btn w-7 h-7 rounded-full border-2 transition-all ${i === idx ? 'border-crimson scale-110' : 'border-charcoal-border'}`;
+            });
+        }
+
+        function selectQvSize(btn, size) {
+            qvSelectedSize = size;
+            document.querySelectorAll('.qv-size-btn').forEach(b => {
+                b.className = 'qv-size-btn py-2 rounded-xl text-xs font-serif font-bold border transition-all bg-white text-charcoal border-charcoal-border hover:border-crimson';
+            });
+            btn.className = 'qv-size-btn py-2 rounded-xl text-xs font-serif font-bold border transition-all bg-charcoal text-white border-charcoal';
+        }
+
+        function updateQvQty(delta) {
+            qvQuantity = Math.max(1, qvQuantity + delta);
+            document.getElementById('qv-qty').textContent = toPersianNum(qvQuantity);
+        }
+
+        /**
+         * 7. SHOPPING CART LOGIC
+         */
+        function addToCart(productId, size = 'M', color = '', qty = 1) {
+            const p = products.find(item => item.id === productId);
+            if (!p) return;
+
+            const chosenColor = color || p.colors[0].name;
+            const existing = cart.find(item => item.id === productId && item.size === size && item.color === chosenColor);
+
+            if (existing) {
+                existing.qty += qty;
+            } else {
+                cart.push({ ...p, size, color: chosenColor, qty });
+            }
+
+            updateCartUI();
+            showToast(`«${p.title}» به سبد خرید اضافه شد`);
+        }
+
+        function updateCartQty(index, delta) {
+            cart[index].qty += delta;
+            if (cart[index].qty <= 0) cart.splice(index, 1);
+            updateCartUI();
+        }
+
+        function removeFromCart(index) {
+            cart.splice(index, 1);
+            updateCartUI();
+        }
+
+        function applyPromoCode() {
+            const input = document.getElementById('promo-input').value.trim().toUpperCase();
+            if (input === 'ROZHAN15') {
+                promoApplied = true;
+                updateCartUI();
+                showToast('کد تخفیف ۱۵٪ با موفقیت اعمال شد');
+            } else {
+                showToast('کد تخفیف نامعتبر است و می‌توانید از ROZHAN15 استفاده کنید');
+            }
+        }
+
+        function updateCartUI() {
+            const totalCount = cart.reduce((sum, item) => sum + item.qty, 0);
+            const subtotal = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+            const discount = promoApplied ? Math.round(subtotal * 0.15) : 0;
+            const finalTotal = subtotal - discount;
+
+            document.getElementById('cart-badge').textContent = toPersianNum(totalCount);
+            document.getElementById('cart-drawer-count').textContent = `${toPersianNum(totalCount)} کالا`;
+
+            const progress = Math.min(100, (subtotal / FREE_SHIPPING_THRESHOLD) * 100);
+            document.getElementById('shipping-bar').style.width = `${progress}%`;
+            const remaining = FREE_SHIPPING_THRESHOLD - subtotal;
+            document.getElementById('shipping-text').innerHTML = remaining > 0
+                ? `تا ارسال رایگان فقط <strong class="text-crimson">${formatPrice(remaining)}</strong> دیگر باقی مانده است`
+                : `<span class="text-crimson font-bold">تبریک! سفارش شما شامل ارسال رایگان اکسپرس است</span>`;
+
+            const listEl = document.getElementById('cart-items');
+            const footerEl = document.getElementById('cart-footer');
+
+            if (cart.length === 0) {
+                listEl.innerHTML = `
+                    <div class="h-full flex flex-col items-center justify-center text-center py-12 space-y-3">
+                        <div class="w-16 h-16 rounded-full bg-crimson-blush flex items-center justify-center text-crimson">
+                            <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 10.5V6a3.75 3.75 0 1 0-7.5 0v4.5m11.356-1.993 1.263 12c.07.665-.45 1.243-1.119 1.243H4.25a1.125 1.125 0 0 1-1.12-1.243l1.264-12A1.125 1.125 0 0 1 5.513 7.5h12.974c.576 0 1.059.435 1.119 1.007Z" />
+                            </svg>
+                        </div>
+                        <p class="text-sm font-bold text-charcoal">سبد خرید شما خالی است</p>
+                        <p class="text-xs text-charcoal-slate">از ویترین کلکسیون استایل محبوب خود را انتخاب کنید</p>
+                    </div>
+                `;
+                footerEl.classList.add('hidden');
+            } else {
+                footerEl.classList.remove('hidden');
+                listEl.innerHTML = cart.map((item, idx) => `
+                    <div class="flex gap-3.5 bg-white border border-charcoal-border p-3 rounded-2xl">
+                        <img src="${item.image}" alt="${item.title}" class="w-18 h-22 object-cover rounded-xl bg-surface-cool shrink-0" onerror="handleImageFallback(this, '${item.title}')">
+                        <div class="flex-1 min-w-0 flex flex-col justify-between">
+                            <div>
+                                <div class="flex items-start justify-between gap-2">
+                                    <h4 class="text-xs sm:text-sm font-bold text-charcoal truncate">${item.title}</h4>
+                                    <button onclick="removeFromCart(${idx})" class="text-charcoal-muted hover:text-crimson text-xs">✕</button>
+                                </div>
+                                <p class="text-[11px] text-charcoal-slate mt-0.5">سایز: <span class="font-serif font-semibold">${item.size}</span> • رنگ: ${item.color}</p>
+                            </div>
+                            <div class="flex items-center justify-between mt-2">
+                                <span class="text-xs font-black text-crimson">${formatPrice(item.price * item.qty)}</span>
+                                <div class="flex items-center gap-2 bg-surface-cool rounded-lg px-2 py-0.5">
+                                    <button onclick="updateCartQty(${idx}, -1)" class="text-xs font-bold hover:text-crimson">−</button>
+                                    <span class="text-xs font-bold">${toPersianNum(item.qty)}</span>
+                                    <button onclick="updateCartQty(${idx}, 1)" class="text-xs font-bold hover:text-crimson">+</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `).join('');
+            }
+
+            document.getElementById('cart-subtotal').textContent = formatPrice(subtotal);
+            if (promoApplied && discount > 0) {
+                document.getElementById('cart-discount-row').classList.remove('hidden');
+                document.getElementById('cart-discount').textContent = `− ${formatPrice(discount)}`;
+            } else {
+                document.getElementById('cart-discount-row').classList.add('hidden');
+            }
+            document.getElementById('cart-total').textContent = formatPrice(finalTotal);
+        }
+
+        /**
+         * 8. WISHLIST LOGIC
+         */
+        function toggleWishlist(productId) {
+            const idx = wishlist.indexOf(productId);
+            if (idx > -1) {
+                wishlist.splice(idx, 1);
+                showToast('از لیست علاقه‌مندی‌ها حذف شد');
+            } else {
+                wishlist.push(productId);
+                showToast('به لیست علاقه‌مندی‌ها اضافه شد');
+            }
+            updateWishlistUI();
+            renderProducts();
+        }
+
+        function updateWishlistUI() {
+            const badge = document.getElementById('wishlist-badge');
+            if (wishlist.length > 0) {
+                badge.classList.remove('hidden');
+                badge.textContent = toPersianNum(wishlist.length);
+            } else {
+                badge.classList.add('hidden');
+            }
+
+            const container = document.getElementById('wishlist-items');
+            if (wishlist.length === 0) {
+                container.innerHTML = `<p class="text-center text-sm text-charcoal-slate py-12">هنوز محصولی به علاقه‌مندی‌ها اضافه نکرده‌اید</p>`;
+            } else {
+                container.innerHTML = wishlist.map(id => {
+                    const p = products.find(x => x.id === id);
+                    if (!p) return '';
+                    return `
+                        <div class="flex gap-3.5 bg-white border border-charcoal-border p-3 rounded-2xl">
+                            <img src="${p.image}" alt="${p.title}" class="w-16 h-20 object-cover rounded-xl shrink-0" onerror="handleImageFallback(this, '${p.title}')">
+                            <div class="flex-1 flex flex-col justify-between">
+                                <div class="flex justify-between items-start">
+                                    <h4 class="text-sm font-bold text-charcoal">${p.title}</h4>
+                                    <button onclick="toggleWishlist(${p.id})" class="text-xs text-charcoal-muted hover:text-crimson">✕</button>
+                                </div>
+                                <div class="flex items-center justify-between mt-2">
+                                    <span class="text-xs font-black text-crimson">${formatPrice(p.price)}</span>
+                                    <button onclick="addToCart(${p.id}, 'M', '${p.colors[0].name}'); toggleWishlistDrawer(false);" class="text-xs bg-charcoal hover:bg-crimson-lush text-white px-3 py-1.5 rounded-lg transition-all">افزودن به سبد</button>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+            }
+        }
+
+        /**
+         * 9. LIVE SEARCH, DRAWER TOGGLES & CHECKOUT
+         */
+        function handleLiveSearch(query) {
+            const container = document.getElementById('search-results');
+            const q = query.trim();
+            const matches = q
+                ? products.filter(p => p.title.includes(q) || p.categoryLabel.includes(q))
+                : products.slice(0, 4);
+
+            if (matches.length === 0) {
+                container.innerHTML = `<p class="text-center text-sm text-charcoal-slate py-8">محصولی با این عنوان یافت نشد</p>`;
+                return;
+            }
+
+            container.innerHTML = matches.map(p => `
+                <button onclick="toggleSearchModal(false); openQuickView(${p.id})" class="w-full flex items-center gap-3.5 py-3 px-2 hover:bg-crimson-blush/50 rounded-xl transition-colors text-right cursor-pointer">
+                    <img src="${p.image}" alt="${p.title}" class="w-12 h-14 object-cover rounded-lg shrink-0" onerror="handleImageFallback(this, '${p.title}')">
+                    <div class="flex-1">
+                        <h4 class="text-sm font-bold text-charcoal">${p.title}</h4>
+                        <span class="text-xs text-charcoal-muted">${p.categoryLabel}</span>
+                    </div>
+                    <span class="text-xs font-black text-crimson">${formatPrice(p.price)}</span>
+                </button>
+            `).join('');
+        }
+
+        function toggleMobileMenu(show) {
+            document.getElementById('mobile-menu').classList.toggle('hidden', !show);
+        }
+        function toggleSearchModal(show) {
+            const modal = document.getElementById('search-modal');
+            modal.classList.toggle('hidden', !show);
+            if (show) {
+                handleLiveSearch('');
+                setTimeout(() => document.getElementById('search-input').focus(), 100);
+            }
+        }
+        function toggleCartDrawer(show) {
+            document.getElementById('cart-drawer').classList.toggle('hidden', !show);
+        }
+        function toggleWishlistDrawer(show) {
+            document.getElementById('wishlist-drawer').classList.toggle('hidden', !show);
+        }
+
+        function openCheckoutModal() {
+            toggleCartDrawer(false);
+            document.getElementById('checkout-form-view').classList.remove('hidden');
+            document.getElementById('checkout-success-view').classList.add('hidden');
+            document.getElementById('checkout-modal').classList.remove('hidden');
+        }
+        function closeCheckoutModal() {
+            document.getElementById('checkout-modal').classList.add('hidden');
+        }
+        function submitDemoOrder(e) {
+            e.preventDefault();
+            document.getElementById('checkout-form-view').classList.add('hidden');
+            document.getElementById('checkout-success-view').classList.remove('hidden');
+            cart = [];
+            promoApplied = false;
+            updateCartUI();
+            showToast('سفارش شما با موفقیت ثبت شد');
+        }
+
+        function handleNewsletter(e) {
+            e.preventDefault();
+            document.getElementById('newsletter-email').value = '';
+            showToast('عضویت شما در خبرنامه اختصاصی رُژان ثبت شد');
+        }
+
+        /**
+         * 10. INITIALIZATION & SCROLL REVEAL OBSERVER
+         */
+        document.addEventListener('DOMContentLoaded', () => {
+            renderProducts();
+            selectLookbookItem(0);
+            updateCartUI();
+            updateWishlistUI();
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                    }
+                });
+            }, { threshold: 0.12 });
+
+            document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+        });
+    </script>
+</body>
+</html>
